@@ -91,6 +91,7 @@ test_fresh_install_links_everything() {
   assert_link "$h/.claude/CLAUDE.md" "$REPO/agents/claude/CLAUDE.md"
   assert_link "$h/.claude/statusline.sh" "$REPO/agents/claude/statusline.sh"
   assert_link "$h/.claude/commands/review-pr.md" "$REPO/agents/claude/commands/review-pr.md"
+  assert_link "$h/.claude/agents/dependency-reviewer.md" "$REPO/agents/claude/agents/dependency-reviewer.md"
   assert_link "$h/.claude/skills/obsidian-vault" "$REPO/skills/obsidian-vault"
   assert_link "$h/.agents/skills/new-project" "$REPO/skills/new-project"
   assert_link "$h/.local/bin/vault-write" "$REPO/bin/vault-write"

@@ -140,6 +140,7 @@ install_claude() {
   link "$REPO_DIR/agents/claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
   link "$REPO_DIR/agents/claude/statusline.sh" "$HOME/.claude/statusline.sh"
   link_each "$REPO_DIR/agents/claude/commands" "$HOME/.claude/commands"
+  link_each "$REPO_DIR/agents/claude/agents" "$HOME/.claude/agents"
   link_each "$REPO_DIR/skills" "$HOME/.claude/skills"
   merge_json "$REPO_DIR/agents/claude/settings.json" "$HOME/.claude/settings.json"
 }

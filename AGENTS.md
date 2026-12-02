@@ -41,7 +41,7 @@ it into each agent's config directory on any machine. Updating a machine means
 | `skills/*` | `~/.agents/skills/`, `~/.claude/skills/`, `~/.pi/agent/skills/` |
 | `agents/claude/CLAUDE.md` | `~/.claude/CLAUDE.md` (imports `~/.agents/AGENTS.md`) |
 | `agents/claude/settings.json` | merged into `~/.claude/settings.json` |
-| `agents/claude/statusline.sh`, `commands/*` | `~/.claude/` |
+| `agents/claude/statusline.sh`, `commands/*`, `agents/*` | `~/.claude/` |
 | `agents/claude/mods/*` | plugins of the `agent-config` marketplace (`.claude-plugin/marketplace.json`), installed by `claude plugin install` |
 | `agents/opencode/opencode.json` | merged into `~/.config/opencode/opencode.json` |
 | `bin/*` | `~/.local/bin/` |

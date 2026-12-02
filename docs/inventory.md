@@ -32,6 +32,7 @@ carpeta de config ya existe).
 | `cloud-run-basics` | activo | Cloud Run: servicios, jobs y worker pools; despliegue desde imagen o desde código, IAM, redes y Terraform |
 | `bigquery-basics` | activo | BigQuery: datasets, tablas y consultas con `bq`, librerías cliente, IAM y Terraform |
 | `google-tag-manager` | activo | Google Tag Manager, solo asesora (no usa la API): auditoría de contenedores, arquitectura de tags, triggers y variables, Consent Mode v2, server-side y depuración |
+| `dependency-review` | activo | Revisión de actualizaciones de dependencias y de la cadena de instalación: PR de Dependabot, CI que falla, malware en el lockfile (OSV), avisos, gestor fijado y reglas de instalación de pnpm. Da un veredicto por actualización (mergear, rama con arreglo, ignorar) y nunca mergea |
 | `security-audit` | activo | Auditoría de seguridad de un repo (de Cloudflare): guía para preguntas y revisiones puntuales; con un pedido explícito de auditoría corre seis fases con subagentes (reconocimiento, búsqueda por cobertura, validación adversarial, `findings.json` validado, verificación independiente e informe) y escribe fuera del repo, en `~/security-audit-skill/<repo>/run-<N>` |
 
 Skills externas que **no** gestiona este repo: `omarchy` (la instala Omarchy en
@@ -85,6 +86,12 @@ Evaluado el 2026-10-12 y no incluido:
 |---|---|---|
 | `review-pr` | activo | La pasada A usa agentes del plugin `pr-review-toolkit`, que hoy no está instalado |
 | `fix-issue` | activo | Misma dependencia de `pr-review-toolkit` en su paso de revisión |
+
+## Subagentes de Claude Code (`agents/claude/agents/`)
+
+| Subagente | Estado | Notas |
+|---|---|---|
+| `dependency-reviewer` | activo | Corre la skill `dependency-review` en su propio contexto, con Opus. Solo lee salvo que el pedido incluya ramas con arreglos |
 
 ## Herramientas (`bin/`)
 
