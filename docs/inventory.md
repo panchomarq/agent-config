@@ -34,14 +34,15 @@ carpeta de config ya existe).
 | `google-tag-manager` | activo | Google Tag Manager, solo asesora (no usa la API): auditoría de contenedores, arquitectura de tags, triggers y variables, Consent Mode v2, server-side y depuración |
 | `dependency-review` | activo | Revisión de actualizaciones de dependencias y de la cadena de instalación: PR de Dependabot, CI que falla, malware en el lockfile (OSV), avisos, gestor fijado y reglas de instalación de pnpm. Da un veredicto por actualización (mergear, rama con arreglo, ignorar) y nunca mergea |
 | `security-audit` | activo | Auditoría de seguridad de un repo (de Cloudflare): guía para preguntas y revisiones puntuales; con un pedido explícito de auditoría corre seis fases con subagentes (reconocimiento, búsqueda por cobertura, validación adversarial, `findings.json` validado, verificación independiente e informe) y escribe fuera del repo, en `~/security-audit-skill/<repo>/run-<N>` |
+| `stack-diagram` | activo | Diagramas de arquitectura de un stack con los logos oficiales, grupos y flechas ortogonales, en un HTML autocontenido; de ahí salen PNG (claro y oscuro), un componente TSX o un artefacto. Baja los logos al usarse (svgl, devicon, gilbarbara/logos, paquetes oficiales de AWS, Google Cloud, Azure, Kubernetes y CNCF) |
 
 Skills externas que **no** gestiona este repo: `omarchy` (la instala Omarchy en
 `~/.claude/skills`, `~/.agents/skills`, `~/.codex/skills` y `~/.pi/agent/skills`).
 
 ### Skills de terceros
 
-Las de Google Cloud, `google-tag-manager` y `security-audit` son copias de repositorios
-ajenos, fijadas a un commit. Se copian, en lugar de instalarse como plugin o descargarse al instalar, para que
+Las de Google Cloud, `google-tag-manager`, `security-audit` y `stack-diagram` son copias de
+repositorios ajenos, fijadas a un commit. Se copian, en lugar de instalarse como plugin o descargarse al instalar, para que
 lleguen a todos los agentes y para que lo instalado sea lo que se revisó: no cambia hasta que
 alguien actualiza la copia. Para actualizar una, volver a copiar su carpeta desde el commit
 nuevo, leer el diff y cambiar el commit en esta tabla.
@@ -55,11 +56,24 @@ nuevo, leer el diff y cambiar el commit en esta tabla.
 | `bigquery-basics` | `google/skills`, `skills/cloud/bigquery-basics` | `a39a861` (2026-10-12) | Apache-2.0 | Ninguno |
 | `google-tag-manager` | [`thatrebeccarae/claude-marketing`](https://github.com/thatrebeccarae/claude-marketing), `skills/google-tag-manager` | `a8a63ec` (2026-05-14) | MIT | `SKILL.md` sin las secciones `Install` y `Related Tools`: apuntaban a una skill y a un agente que este repo no trae |
 | `security-audit` | [`cloudflare/security-audit-skill`](https://github.com/cloudflare/security-audit-skill), `skills/security-audit` | `c1c8a8c` (2026-09-14) | MIT | Ninguno; se suma el `LICENSE` del repo en su carpeta |
+| `stack-diagram` | [`caru-ini/stack-diagram`](https://github.com/caru-ini/stack-diagram), `skills/stack-diagram` | `1b37594` (2026-11-24) | MIT; sus dos fuentes, SIL OFL 1.1 | Ninguno |
 
 La licencia de `google/skills` está en `docs/third-party-licenses/google-skills-LICENSE.txt`;
-las de `google-tag-manager` y `security-audit`, en su carpeta.
+las de `google-tag-manager`, `security-audit` y `stack-diagram`, en su carpeta.
 
 Lo que conviene saber de `security-audit`: el modo auditoría lanza decenas de subagentes por repo (perfiles `quick`, `standard` y `deep`, con presupuesto opcional de agentes). Solo lee código: no prueba endpoints desplegados ni servicios externos, y ejecuta código del repo auditado solo dentro de un sandbox del sistema sin red; si no lo hay, el hallazgo queda como `needs_validation`. Sus dos validadores (`validate-*.cjs`) usan solo `node:fs` para leer los archivos que reciben.
+
+Lo que conviene saber de `stack-diagram`:
+
+- Necesita red al usarse: `scripts/fetch_icons.py` baja cada logo de svgl.app,
+  raw.githubusercontent.com, cdn.jsdelivr.net, los paquetes oficiales de AWS, Google Cloud y
+  Azure, databricks.com o la URL que se le pase. Solo usa la biblioteca estándar de Python.
+- El PNG sale de `scripts/render_png.py`, que pide Playwright para Python con Chromium. No está
+  instalado; sin él la skill entrega el HTML, que es su formato principal.
+- Su paso 7 hace que el agente ofrezca, una vez por conversación, publicar el diagrama en la
+  galería pública del autor (`stacks.caru.moe`). `scripts/share.py` sube los PNG solo después
+  de dos confirmaciones explícitas, señalando antes nombres internos, IPs y hosts, y guarda la
+  clave para borrarlo en `~/.config/stack-diagram/gallery.json`.
 
 Dos cosas que hacen las skills de Google y conviene saber:
 
