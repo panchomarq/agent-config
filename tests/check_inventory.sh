@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Fail when a skill, command, tool or plugin in the repo is missing from docs/inventory.md.
+# Fail when a skill, command, subagent, tool or plugin in the repo is missing from docs/inventory.md.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 missing=0
 names=()
-for path in skills/* agents/claude/commands/*.md bin/*; do
+for path in skills/* agents/claude/commands/*.md agents/claude/agents/*.md bin/*; do
   names+=("$(basename "$path" .md)")
 done
 while read -r id; do names+=("$id"); done < <(jq -r '.enabledPlugins | keys[]' agents/claude/settings.json)

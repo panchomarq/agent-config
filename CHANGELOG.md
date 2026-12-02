@@ -5,6 +5,17 @@ Versionado: [SemVer](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [1.14.0] - 2026-12-02
+
+### Added
+
+- Skill `dependency-review`: revisa las actualizaciones de dependencias de un repo (PR de
+  Dependabot, CI que falla, confianza de cada versión nueva, malware del lockfile en OSV,
+  avisos, gestor fijado y reglas de instalación de pnpm) y da un veredicto por cada una.
+  Nunca mergea ni afloja una regla de instalación sin revisar esa versión exacta.
+- Subagente `dependency-reviewer` de Claude Code, que corre esa skill. `install.sh` enlaza
+  `agents/claude/agents/*` en `~/.claude/agents/`.
+
 ## [1.13.0] - 2026-11-24
 
 ### Added
