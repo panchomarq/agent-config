@@ -58,6 +58,25 @@ Do not edit the installed copy — it is a symlink into that repo.
 - **Reuse existing primitives.** Before creating a UI control, helper or module, look for an
   existing one and extend it with a parameter instead of writing a parallel version.
 
+## Privacy: nothing of mine goes out
+
+Applies to every agent, subagent, project and session, without being asked.
+
+- **Never expose, outside this machine and the services a project already runs on:**
+  - personal data: mine, or of anyone stored in one of my apps;
+  - my accounts: emails, usernames, account or project ids, session links, keys;
+  - the inside of a project: its name, its code, its data structure (tables, columns, row
+    counts), its configuration, its logs, its local paths.
+- **"Outside" is** a web search, a fetched URL, a form, a request header, a public repo with
+  its commits, issues and PRs, a paste site, a shared page or artifact, a third-party model or
+  tool. Check the visibility of a repo before writing to it.
+- **Research with generic terms.** Search for "row level security multi-tenant", never for the
+  app's own names. If a question only makes sense with private detail, ask me before sending it.
+- **Every subagent that goes online gets this rule in its brief.**
+- **Examples, tests, screenshots, demos and docs use made-up data**, never a copy of real rows.
+- What I ask to publish by name is allowed, and only that. If something private already went
+  out, tell me at once: what, where, and how to take it back.
+
 ## Obsidian vault (source of truth for status and decisions)
 
 My Obsidian vault is the source of truth for project status, roadmaps, findings and system
