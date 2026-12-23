@@ -5,6 +5,15 @@ Versionado: [SemVer](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [1.16.0] - 2026-12-23
+
+### Added
+
+- Regla global de privacidad en `global/AGENTS.md`: ningún agente expone datos personales, datos de
+  las cuentas ni el interior de un proyecto (nombre, código, estructura de datos, configuración,
+  registros). Define qué es «afuera», pide investigar con términos genéricos, pasar la regla a los
+  subagentes que salen a internet y usar datos inventados en ejemplos.
+
 ## [1.15.0] - 2026-12-02
 
 ### Added
