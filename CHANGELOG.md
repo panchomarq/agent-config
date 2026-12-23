@@ -5,6 +5,17 @@ Versionado: [SemVer](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [1.15.0] - 2026-12-02
+
+### Added
+
+- Skill `stack-diagram`, copiada de `caru-ini/stack-diagram` (MIT) en el commit `1b37594`, sin
+  cambios, con su `LICENSE` y las licencias OFL de sus fuentes. Arma diagramas de arquitectura
+  de un stack con los logos oficiales en un HTML autocontenido y deriva de él un PNG, un
+  componente TSX o un artefacto. Baja los logos al usarse; el PNG pide Playwright para Python,
+  que no se instala. Ofrece publicar el diagrama en una galería pública solo con dos
+  confirmaciones explícitas.
+
 ## [1.14.0] - 2026-12-02
 
 ### Added
